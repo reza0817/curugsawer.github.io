@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="want.css">
+  
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+
+  <!-- PHOTO GRID -->
+  <section class="gallery-section">
+    <div class="place-meta">
+      <div class="place-header">
+        <div class="place-inner">
+          <h1>Curug Sawer Bogor</h1>
+          <div class="place-info">
+            <span class="rating">4,0</span>
+            <span class="stars">★★★★★</span>
+            <span class="reviews">(14)</span>
+            <span class="dot">•</span>
+            <span class="category">Tujuan wisata di Jawa Barat</span>
+          </div>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <div class="grid-item big">
+          <img src="assets/cardik.webp">
+
+          <div class="grid-overlay rating-only">
+            <span class="rate">4.0</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </div>
+        <div class="grid-item">
+          <img src="assets/foled.webp">
+        </div>
+        <div class="grid-item">
+          <img src="assets/pawan.webp">
+        </div>
+        <div class="grid-item wide">
+          <img src="assets/terjun.webp">
+        </div>
+      </div>
+  </section>
+
+  <div class="wrapper">
+
+    <!-- LEFT FORM -->
+    <div class="card">
+      <small>TESTIMONIAL</small>
+      <h2>Bagikan Pengalaman Anda</h2>
+
+      <div class="preview">
+        <small>● LIVE PREVIEW</small>
+        <div class="stars" id="previewStars">★★★★★</div>
+        <div class="preview-text" id="previewText">Ulasan anda tentang kami..</div>
+        <div class="preview-user">
+          <div class="avatar" id="previewAvatar">A</div>
+          <span id="previewName">Nama_Anda</span>
+          <span class="badge" id="previewCategory">pengunjung</span>
+        </div>
+      </div>
+
+      <div class="star-rating" id="rating">
+        <span class="star" data="1">★</span>
+        <span class="star" data="2">★</span>
+        <span class="star" data="3">★</span>
+        <span class="star" data="4">★</span>
+        <span class="star" data="5">★</span>
+      </div>
+
+      <div class="row">
+        <input class="input" id="nameInput" placeholder="Nama Anda">
+        <input class="input" id="catInput" value="Pengunjung" readonly>
+      </div>
+
+      <input type="file" id="imgInput" accept="image/*" hidden>
+
+      <div class="upload-box" onclick="imgInput.click()">
+        <span id="uploadText">📷 Upload Foto (Opsional)</span>
+      </div>
+
+      <textarea class="input" id="textInput" placeholder="Tulis ulasan..."></textarea>
+      <button onclick="submitTesti()">Kirim Ulasan</button>
+    </div>
+
+    <!-- RIGHT AUTO SCROLL LIST -->
+    <!-- RIGHT AUTO SCROLL LIST -->
+    <div class="testi-list" id="track">
+
+      <div class="testi-card">
+        <div class="testi-head">
+          <div class="avatar">D</div>
+          <div>
+            <div class="name">Daffa Fahrizal</div>
+            <div class="role">Pemilik</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="text">tempatnya baguss indah dan sejuk dan sangan bersih airnya jernih<div>
+        <img src="assets/cardik.webp" class="testi-img">
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-head">
+          <div class="avatar">N</div>
+          <div>
+            <div class="name">Nazril Abizar</div>
+            <div class="role">Pemilik</div>
+          </div>
+        </div>
+        <div class="stars">★★★★</div>
+        <div class="text">Tempat yang sangat rapii</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-head">
+          <div class="avatar">B</div>
+          <div>
+            <div class="name">Budi Santoso</div>
+            <div class="role">pengunjung</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="text">Desain futuristik dan performa cepat.</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-head">
+          <div class="avatar">D</div>
+          <div>
+            <div class="name">Daffa Pratama</div>
+            <div class="role">pengunjung</div>
+          </div>
+        </div>
+        <div class="stars">★★★★</div>
+        <div class="text">sanagtt wowowww</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-head">
+          <div class="avatar">D</div>
+          <div>
+            <div class="name">Dika pratama</div>
+            <div class="role">Semangatt Guysss</div>
+          </div>
+        </div>
+        <div class="stars">★★★★</div>
+        <div class="text">Desain futuristik dan performa cepat.</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-head">
+          <div class="avatar">B</div>
+          <div>
+            <div class="name">Budi Santoso</div>
+            <div class="role">pengunjung</div>
+          </div>
+        </div>
+        <div class="stars">★★★★</div>
+        <div class="text">Desain futuristik dan performa cepat.</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-head">
+          <div class="avatar">B</div>
+          <div>
+            <div class="name">Budi Santoso</div>
+            <div class="role">Pengunjung</div>
+          </div>
+        </div>
+        <div class="stars">★★★★</div>
+        <div class="text">Desain futuristik dan performa cepat.</div>
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <script src="scropt.js"></script>
+  <div id="footer"></div>
+  <script src="js/layout.js"></script>
+</body>
+
+</html>

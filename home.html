@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Curug Sawer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ICON & FONT -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+  <!DOCTYPE html>
+  <html lang="id">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Tourism</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+
+      <div class="hero-content">
+        <h1>Curug Sawer<br />Ekowisata Alam Ciapus</h1>
+        <p>
+          Curug Sawer menghadirkan pengalaman ekowisata yang
+          menyatu dengan alam
+        </p>
+
+
+        <!-- NAV BOX -->
+        <!-- NAV BOX -->
+        <div class="hero-nav">
+          <button class="nav-btn" onclick="scrollToSection('editorial-section')">Jejak Alam</button>
+          <button class="nav-btn" onclick="scrollToSection('trip')">Aktivitas</button>
+          <button class="nav-btn" onclick="scrollToSection('saat')">Temukan</button>
+          <button class="nav-btn nav-utama" onclick="scrollToSection('videy')">Jelajah</button>
+        </div>
+      </div>
+
+      <script>
+        function scrollToSection(id) {
+          const section = document.getElementById(id);
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      </script>
+
+      <!-- HERO BOTTOM -->
+      <div class="hero-bottom">
+        <div class="hero-info">
+          ★ 4.0 Rating <br />
+          Wisata Berkelanjutan
+        </div>
+
+        <button class="tombol-nav" onclick="location.href='galeri.html'">
+          <i class="bx bx-chevron-right"></i>
+        </button>
+      </div>
+    </section>
+
+
+
+    <section class="editorial-section" id="editorial-section">
+      <div class="editorial-grid">
+
+        <!-- KIRI : TEKS -->
+        <div class="editorial-text">
+          <span class="eyebrow">Explore Keindahan Curug Sawer</span>
+          <h2>JEJAK ALAM CURUG SAWER</h2>
+          <div class="divider"></div>
+
+          <p class="lead">
+            Curug Sawer menghadirkan panorama alam yang asri dengan gemuruh air terjun yang jatuh
+            alami di antara bebatuan, dikelilingi pepohonan hijau serta udara segar yang menyejukkan.
+            khas kawasan terlarang.
+          </p>
+
+          <p class="body">
+            Keindahan Curug Sawer terpancar dari aliran airnya yang mengalir lembut dan jernih,
+            berpadu dengan hamparan terurai
+            tenang dan damai
+          </p>
+        </div>
+
+        <!-- KANAN : GAMBAR -->
+        <div class="tilted-image-wrap">
+          <div class="tilted-frame">
+            <img src="assets/terjun.webp" alt="Image">
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+
+
+    <!-- KEMANA -->
+    <section class="trip" id="trip">
+      <div class="overlay"></div>
+
+      <div class="wrap">
+
+        <div class="item">
+          <div class="icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 1 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+
+          <h3>MAU KE MANA?</h3>
+          <p>
+            Curug Sawer terletak di kawasan pegunungan yang asri di Sukajaya,
+            Kecamatan Tamansari, Kabupaten Bogor. Dikelilingi hutan hijau dan
+            udara sejuk, tempat ini cocok untuk melepas penat dari hiruk pikuk kota.
+          </p>
+          <span class="cta">
+            Sukajaya • Tamansari • Kabupaten Bogor • Jawa Barat
+          </span>
+        </div>
+
+
+        <div class="item">
+          <div class="icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16 8 14 14 8 16 10 10 16 8" />
+            </svg>
+          </div>
+
+          <h3>MAU NGAPAIN AJA?</h3>
+          <p>
+            Nikmati kesegaran air terjun, jelajahi jalur alam yang menenangkan,
+            hingga meresapi suasana hutan yang masih alami.
+            Setiap langkah menghadirkan ketenangan dan petualangan sederhana.
+          </p>
+          <span class="cta">
+            Trekking Alam • Menikmati Curug • Fotografi • Relaksasi
+          </span>
+        </div>
+
+
+        <div class="item">
+          <div class="icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+
+          <h3>AYO RENCANAKAN PERJALANANMU</h3>
+          <p>
+            Rencanakan kunjungan terbaik ke Curug Sawer dengan persiapan yang matang.
+            Pilih waktu yang tepat agar perjalanan terasa lebih aman, nyaman,
+            dan penuh kesan.
+          </p>
+          <span class="cta">
+            Waktu Terbaik • Persiapan Perjalanan • Wisata Alam
+          </span>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- saat -->
+
+    <section class="saat" id="saat">
+
+      <div class="wrap">
+
+        <!-- KIRI -->
+        <div class="imgbox">
+          <img src="assets/foled.webp" alt="Travel">
+        </div>
+
+        <!-- KANAN -->
+        <div class="text">
+          <h2>Saat Terbaik ??</h2>
+          <h2>"MUSIM PANAS SAAT PAGI HARI"</h2>
+          <p>
+          <p>
+            Suasana hangat namun tetap sejuk khas pegunungan menjadikan momen ini
+            paling tepat untuk menikmati keindahan alam, beristirahat, dan merasakan ketenangan
+            tanpa terganggu oleh cuaca ekstrem.
+          </p>
+
+          </p>
+
+          <div class="tag">
+            Travel Map • Nature • Adventure
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- slider -->
+    <section>
+      <div class="kocontainer">
+
+        <div class="koslide">
+
+          <div class="koitem active" style="background-image: url(assets/terjun.webp);">
+            <div class="kocontent">
+              <div class="koname">BERBICARA PADA ANGIN</div>
+              <div class="kodes">Jelajahi keindahan liar, tempat alam bernapas dan kehidupan bergema.</div>
+              <button onclick="location.assign('galeri.html')">Lihat Lainnya</button>
+            </div>
+          </div>
+
+          <div class="koitem" style="background-image: url(assets/IMG2.webp);">
+            <div class="kocontent">
+              <div class="koname">DERMAGA TEDUH</div>
+              <div class="kodes">Muara tenang jiwa penat.</div>
+              <button onclick="location.assign('galeri.html')">Lihat Lainnya</button>
+            </div>
+          </div>
+
+          <div class="koitem" style="background-image: url(assets/IMG4.webp);">
+            <div class="kocontent">
+              <div class="koname">NAFAS BUMI</div>
+              <div class="kodes">Kabut pagi dan gemuruh air menyatu dalam denyut kehidupan.</div>
+              <button onclick="location.assign('galeri.html')">Lihat Lainnya</button>
+            </div>
+          </div>
+
+          <div class="koitem" style="background-image: url(assets/IMG5.webp);">
+            <div class="kocontent">
+              <div class="koname">JEJAK ALAM LIAR</div>
+              <div class="kodes">Setiap langkah adalah dialog antara manusia dan bumi</div>
+              <button onclick="location.assign('galeri.html')">Lihat Lainnya</button>
+            </div>
+          </div>
+
+          <div class="koitem" style="background-image: url(assets/IMG6.webp);">
+            <div class="kocontent">
+              <div class="koname">KEINDAHAN CURUG SAWER</div>
+              <div class="kodes">Sedikit dari ribuan Keindahan nyata Curug Sawer</div>
+              <button onclick="location.assign('galeri.html')">Lihat Lainnya</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="kobutton">
+          <button class="koprev" aria-label="Previous">
+            <svg viewBox="0 0 24 24">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <button class="konext" aria-label="Next">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- videy -->
+
+    <section class="video-section" id="videy">
+      <div class="video-wrapper">
+
+        <!-- KIRI -->
+        <div class="video-card">
+          <div class="video-top">
+            <iframe id="ytVideo" src="https://www.youtube.com/embed/4X9N7LCcolE?enablejsapi=1" frameborder="0"
+              allow="autoplay; encrypted-media" allowfullscreen>
+            </iframe>
+
+            <button class="play-btn" id="playBtn">▶</button>
+          </div>
+
+
+          <div class="video-bottom">
+
+            <div class="logo-item">
+              <img src="assets/LOGO/BS.png" alt="Bina Sejahtera">
+              <span>Bina Sejahtera</span>
+            </div>
+
+            <div class="logo-item">
+              <svg class="logo-curug" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" fill="none"
+                stroke="#ffffff" stroke-width="4" stroke-linejoin="round" aria-label="Logo Curug Sawer" role="img">
+                <path d="M20 100 L80 30 L120 70 L150 40 L180 100" />
+              </svg>
+              <span>Curug Sawer</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- KANAN -->
+        <div class="video-content">
+          <h1>CURUG SAWER</h1>
+          <h3>ANUGRAH INDAH DARI CIAPUS</h3>
+
+          <p>
+            Destinasi Wisata Underrated yang jarang di kunjungi, namun memiliki keindahan yang sangat luar biasa, Curug
+            sawer Ciapus
+          </p>
+
+          <div class="action">
+            <a href="galeri.html">
+  <button class="btn-primary">Lihat Galeri Curug Sawer</button>
+</a>
+
+
+          </div>
+        </div>
+
+      </div>
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+
+    <script src="js/layout.js"></script>
+    <script src="script.js"></script>
+  </body>
+
+  </html>
+  <script>
+    const editorial = document.querySelector('.editorial-section');
+
+    if (editorial) {
+      editorial.classList.add('animate');
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              editorial.classList.add('show');
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+
+      observer.observe(editorial);
+    }
+
+    const tripSection = document.querySelector('.trip');
+
+    if (tripSection) {
+      tripSection.classList.add('animate');
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              tripSection.classList.add('show');
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+
+      observer.observe(tripSection);
+    }
+
+    const saatSection = document.querySelector('.saat');
+
+    if (saatSection) {
+      saatSection.classList.add('animate');
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              saatSection.classList.add('show');
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+
+      observer.observe(saatSection);
+    }
+
+    window.addEventListener('load', () => {
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.classList.add('show');
+      }
+    });
+
+    // PLAY VIDEO
+    const playBtn = document.getElementById("playBtn");
+    const iframe = document.getElementById("ytVideo");
+
+    if (playBtn && iframe) {
+      playBtn.addEventListener("click", () => {
+        iframe.src += "&autoplay=1";
+        playBtn.style.display = "none";
+      });
+    }
+
+    // ANIMASI SCROLL VIDEO SECTION
+    const videoSection = document.querySelector('.video-section');
+
+    if (videoSection) {
+      videoSection.classList.add('animate');
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              videoSection.classList.add('show');
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      observer.observe(videoSection);
+    }
+
+    const koContainer = document.querySelector('.kocontainer');
+
+    if (koContainer) {
+      koContainer.classList.add('animate');
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              koContainer.classList.add('show');
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      observer.observe(koContainer);
+    }
+
+    const slides = document.querySelectorAll('.koitem');
+
+    if (slides.length > 0) {
+      slides[0].classList.add('active');
+    }
+  </script>
+
+</body>
+
+</html>

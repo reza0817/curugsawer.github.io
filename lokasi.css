@@ -1,0 +1,921 @@
+* {
+  font-family: 'Spectral', serif !important;
+}
+
+:root {
+      --bg: #07181c;
+      --panel: #0e2a30;
+      --accent: #2bd8c3;
+      --text: #eafaf7;
+      --muted: #9fbcbc;
+  }
+
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+      background: var(--bg);
+      color: var(--text);
+  }
+
+ /* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom,
+      rgba(10, 40, 45, 0.7),
+      rgba(10, 40, 45, 0.2));
+  backdrop-filter: blur(10px);
+  transition: 0.4s;
+  z-index: 100;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 40, 45, 0.9);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #7fffd4, #2e8b8b);
+}
+
+.logo-text {
+  font-weight: 600;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 29px;
+  padding: 0;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 500;
+}
+
+.nav-menu li a:hover {
+  color: #00bfa6;
+  /* bebas ganti */
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  transition: 0.3s;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    background: rgba(10, 40, 45, 0.95);
+    backdrop-filter: blur(10px);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .nav-menu li {
+    padding: 16px 40px;
+  }
+
+  .nav-menu.show {
+    max-height: 500px;
+  }
+}
+
+  /* ================= HERO ================= */
+  .hero {
+      height: 60vh;
+      background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 20, 22, 0.6),
+      rgba(5, 20, 22, 0.9)
+    ),
+  }
+
+  .hero h1 {
+      position: relative;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      z-index: 1;
+  }
+
+  /* ================= INFO + MAP ================= */
+  .container {
+      max-width: 1300px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+  }
+
+  .location-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2.5rem;
+      align-items: stretch;
+  }
+
+  .card {
+      background: var(--panel);
+      padding: 2.5rem;
+      border-radius: 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, .45);
+  }
+
+  .card h2 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+  }
+
+  .card p {
+      color: var(--muted);
+      line-height: 1.8;
+  }
+
+  .info-list {
+      margin-top: 1.5rem;
+  }
+
+  .info-list div {
+      margin-bottom: .7rem;
+  }
+
+  /* MAP */
+  .map-box {
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, .45);
+  }
+
+  .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+  }
+
+  /* ================= ROUTE FULL WIDTH ================= */
+  .section-route {
+      width: 100vw;
+      margin: 0px 0 0;
+      background: #000;
+      overflow: hidden;
+  }
+
+  /* SLIDER */
+  .slider-wrapper {
+      width: 100%;
+      aspect-ratio: 21/7;
+  }
+
+  .slider {
+      display: flex;
+      height: 150%;
+      transition: transform 1.2s cubic-bezier(.77, 0, .18, 1);
+  }
+
+  .slide {
+      min-width: 100%;
+      position: relative;
+  }
+
+  .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+  }
+
+  .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+              rgba(10, 40, 45, 0.7),
+              rgba(10, 40, 45, 0.2));
+  }
+
+
+  /* ================= CAPTION ================= */
+  .caption {
+      position: absolute;
+      left: 6%;
+      bottom: 10%;
+      max-width: 520px;
+      animation: fadeUp .8s ease both;
+  }
+
+  /* DESKTOP */
+  .caption h1 {
+      font-size: 48px;
+      /* 👈 UBAH INI kalau mau gede/kecil (DESKTOP) */
+      line-height: 1.15;
+  }
+
+  .caption p {
+      font-size: 24px;
+      /* 👈 UBAH INI (DESKTOP) */
+      opacity: .85;
+      margin-top: 6px;
+  }
+
+  /* TABLET */
+  @media(max-width:1024px) {
+      .caption {
+          left: 5%;
+          bottom: 18%;
+          max-width: 460px;
+      }
+
+      .caption h1 {
+          font-size: 34px;
+      }
+
+      .caption p {
+          font-size: 15px;
+      }
+  }
+
+  /* MOBILE */
+  @media(max-width:768px) {
+      .caption {
+          left: 6%;
+          bottom: 14%;
+          transform: translateX(-50%);
+          text-align: left;
+          max-width: 90%;
+      }
+
+      .caption h1 {
+          font-size: 24px;
+      }
+
+      .caption p {
+          font-size: 14px;
+      }
+  }
+
+  /* MOBILE KECIL */
+  @media(max-width:480px) {
+      .caption {
+          bottom: 12%;
+      }
+
+      .caption h1 {
+          font-size: 20px;
+      }
+
+      .caption p {
+          font-size: 13px;
+      }
+  }
+
+
+  @keyframes fadeUp {
+      from {
+          opacity: 0;
+          transform: translateY(24px)
+      }
+
+      to {
+          opacity: 1;
+          transform: none
+      }
+  }
+
+  /* ================= ROUTE LINE ================= */
+  .route-area {
+      position: relative;
+      padding: 30px 0;
+      height: 200px;
+      background:
+          linear-gradient(180deg,
+              rgba(16, 54, 63, 0.611),
+              rgba(7, 24, 28, .85) 25%,
+              rgba(7, 24, 28, 1) 100%);
+
+  }
+
+  
+
+  /* outline atas & bawah */
+  .route-area::before,
+  .route-area::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg,
+              transparent,
+              rgba(255, 255, 255, .25),
+              transparent);
+  }
+
+  .route-area::before {
+      top: 0;
+  }
+
+  .route-area::after {
+      bottom: 0;
+  }
+
+
+  .route {
+      position: relative;
+      height: 170px;
+      max-width: 1200px;
+      margin: auto;
+  }
+
+  /* ================= DESKTOP DEFAULT ================= */
+  #routeLine {
+      position: absolute;
+      inset: 0;
+      /* top:0; left:0; right:0; bottom:0; */
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+  }
+
+  @media(max-width:78px){
+    #routeLine { border: none; }
+
+    /* garis baris atas */
+    #routeLine::before{
+        content:'';
+        position: absolute;
+        top: 65px;  /* sesuaikan dengan baris atas node */
+        left: 5%;
+        width: 90%;
+        height: 2px;
+        background: rgba(255,255,255,.25);
+    }
+
+
+}
+
+
+  /* ================= NODE ================= */
+  .node {
+      position: absolute;
+      z-index: 2;
+      cursor: pointer;
+      text-align: center;
+  }
+
+  .thumb {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #fff;
+      background: #000;
+      transition: transform .35s, box-shadow .35s;
+  }
+
+  .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* biar ga nge-zoom aneh */
+  }
+
+  .node span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      opacity: .75;
+  }
+
+  .node:hover .thumb {
+      transform: scale(1.1);
+  }
+
+  .node.active .thumb {
+      border-color: var(--accent);
+      box-shadow: 0 0 22px var(--accent);
+      transform: scale(1.2);
+  }
+
+  .node.active span {
+      color: var(--accent);
+      opacity: 1;
+  }
+
+  /* ================= DESKTOP ================= */
+  @media(min-width:1025px) {
+      .node:nth-child(2) {
+          left: 2%;
+          top: 60px;
+      }
+
+      .node:nth-child(3) {
+          left: 15%;
+          top: 0;
+      }
+
+      .node:nth-child(4) {
+          left: 28%;
+          top: 60px;
+      }
+
+      .node:nth-child(5) {
+          left: 41%;
+          top: 0;
+      }
+
+      .node:nth-child(6) {
+          left: 54%;
+          top: 60px;
+      }
+
+      .node:nth-child(7) {
+          left: 67%;
+          top: 0;
+      }
+
+      .node:nth-child(8) {
+          left: 80%;
+          top: 60px;
+      }
+
+      .node:nth-child(9) {
+          left: 93%;
+          top: 0;
+      }
+  }
+
+  /* ================= TABLET ================= */
+  @media(max-width:1024px) {
+      .thumb {
+          width: 52px;
+          height: 52px;
+      }
+
+      .node:nth-child(2) {
+          left: 4%;
+          top: 60px;
+      }
+
+      .node:nth-child(3) {
+          left: 17%;
+          top: 0;
+      }
+
+      .node:nth-child(4) {
+          left: 30%;
+          top: 60px;
+      }
+
+      .node:nth-child(5) {
+          left: 43%;
+          top: 0;
+      }
+
+      .node:nth-child(6) {
+          left: 56%;
+          top: 60px;
+      }
+
+      .node:nth-child(7) {
+          left: 69%;
+          top: 0;
+      }
+
+      .node:nth-child(8) {
+          left: 82%;
+          top: 60px;
+      }
+
+      .node:nth-child(9) {
+          left: 95%;
+          top: 0;
+      }
+  }
+
+
+  /* ================= RESPONSIVE ================= */
+  @media(max-width:1000px) {
+      .location-grid {
+          grid-template-columns: 1fr
+      }
+
+      .slider-wrapper {
+          aspect-ratio: 16/10
+      }
+  }
+
+
+  /* ================= MOBILE ================= */
+  @media(max-width:768px) {
+      .route {
+          height: 280px;
+      }
+
+      /* ➡ tinggi container ditambah */
+
+      .thumb {
+          width: 46px;
+          height: 46px;
+      }
+
+      /* BARIS ATAS */
+      .node:nth-child(2) {
+          left: 10%;
+          top: 0px;
+      }
+
+      .node:nth-child(3) {
+          left: 35%;
+          top: 0px;
+      }
+
+      .node:nth-child(4) {
+          left: 60%;
+          top: 0px;
+      }
+
+      .node:nth-child(5) {
+          left: 85%;
+          top: 0px;
+      }
+
+      /* BARIS BAWAH */
+      .node:nth-child(6) {
+          left: 10%;
+          top: 100px;
+      }
+
+      .node:nth-child(7) {
+          left: 35%;
+          top: 100px;
+      }
+
+      .node:nth-child(8) {
+          left: 60%;
+          top: 100px;
+      }
+
+      .node:nth-child(9) {
+          left: 85%;
+          top: 100px;
+      }
+  }
+
+  /* ================= TITLE FIXED DI ATAS SLIDER ================= */
+  .route-title {
+      position: absolute;
+      top: 130px;
+      left: 5%;
+      z-index: 10;
+      max-width: 600px;
+  }
+
+  .route-title h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-align: left;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, .7);
+      line-height: 1.1;
+
+  }
+
+  .route-title p {
+      margin-top: 20px;
+      margin-left: 9px;
+      font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+      color: rgba(255, 255, 255, .85);
+      letter-spacing: .4px;
+      text-align: left;
+      max-width: 480px;
+  }
+
+  /* TABLET */
+  @media(max-width:1024px) {
+      .route-title {
+          top: 80px;
+          max-width: 520px;
+      }
+  }
+
+  /* MOBILE */
+  @media(max-width:758px) {
+      .route-title {
+          top: 90px;
+          left: 35%;
+          transform: translateX(-50%);
+          text-align: center;
+          padding: 0 16px;
+          max-width: 100%;
+      }
+
+      .route-title p {
+          margin: 10px auto 0;
+      }
+  }
+
+  /* MOBILE KECIL */
+  @media(max-width:480px) {
+      .route-title {
+          top: 80px;
+      }
+  }
+
+  @media(max-width:768px) {
+      .route-title h1 {
+          font-size: 1.6rem;
+      }
+
+      /* 👈 UKURAN JUDUL DI HP */
+      .route-title p {
+          font-size: 0.6rem;
+      }
+
+      /* 👈 UKURAN TEKS DI HP */
+  }
+
+
+  /* ================= LOCATION SECTION ================= */
+  .location-section {
+      padding-top: 2rem;
+  }
+
+  .location-header {
+      text-align: center;
+      margin-bottom: 3rem;
+  }
+
+  .location-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--accent);
+  }
+
+  .location-header p {
+      margin-top: 8px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+  }
+
+  /* GRID FIX (KIRI KETERANGAN - KANAN MAP) */
+  .location-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2.5rem;
+      align-items: stretch;
+  }
+
+  /* MAP INTERACTIVE */
+  .map-box iframe {
+      pointer-events: auto;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+      .location-grid {
+          grid-template-columns: 1fr;
+      }
+
+      .map-box {
+          height: 320px;
+      }
+  }
+
+  .map-action {
+      margin-top: 2rem;
+  }
+
+  .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #07181c;
+      background: linear-gradient(135deg, var(--accent), #248546);
+      box-shadow: 0 15px 40px rgba(43, 216, 195, .35);
+      transition: .35s cubic-bezier(.4, 0, .2, 1);
+  }
+
+  .btn-map:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(15, 61, 56, 0.55);
+  }
+
+  .btn-map:active {
+      transform: scale(.96);
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:768px) {
+      .btn-map {
+          width: 100%;
+          justify-content: center;
+      }
+  }
+
+  .card {
+      background: var(--panel);
+      border-radius: 14px;
+      padding: 40px;
+      color: #e9f6f7;
+  }
+
+  .desc {
+      line-height: 1.7;
+      opacity: .9;
+      margin-bottom: 18px;
+  }
+
+  .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+  }
+
+  .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+  }
+
+  .info-item .material-icons {
+      font-size: 20px;
+      color: var(--accent);
+  }
+
+  .map-action {
+      margin-top: 20px;
+  }
+
+  .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #022;
+      font-weight: 600;
+      text-decoration: none;
+      transition: .3s;
+  }
+
+  .btn-map:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+  }
+
+/* footer */
+.footer {
+  background-color: #0c1618;
+  padding: 80px 20px 40px;
+}
+
+.footer-container {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #ffffff;
+  /* warna logo */
+}
+
+.footer-location {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #ffffff;
+  text-align: justify;
+  text-align-last: center;
+  margin-bottom: 0px;
+}
+
+.footer-tagline {
+  font-size: 14px;
+  font-style: italic;
+  color: #777;
+  margin-bottom: 40px;
+}
+
+.footer-copy {
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* ============================= */
+/* ROUTE TITLE – CINEMATIC ADDON */
+/* ============================= */
+
+.route-title h1 {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .9s ease;
+}
+
+.route-title.show h1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .15s;
+}
+
+.route-title p {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: .9s ease;
+}
+
+.route-title.show p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .35s;
+}
+
+/* ============================= */
+/* ROUTE NODE – CINEMATIC ADDON */
+/* ============================= */
+
+.route-area .node {
+  opacity: 0;
+  transform: translateY(30px) scale(0.85);
+  filter: blur(6px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(.2,.8,.2,1),
+    filter 0.8s ease;
+}
+
+.route-area .node.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* kasih delay otomatis biar berurutan */
+.route-area .node:nth-child(2) { transition-delay: .05s; }
+.route-area .node:nth-child(3) { transition-delay: .12s; }
+.route-area .node:nth-child(4) { transition-delay: .19s; }
+.route-area .node:nth-child(5) { transition-delay: .26s; }
+.route-area .node:nth-child(6) { transition-delay: .33s; }
+.route-area .node:nth-child(7) { transition-delay: .40s; }
+.route-area .node:nth-child(8) { transition-delay: .47s; }
+.route-area .node:nth-child(9) { transition-delay: .54s; }

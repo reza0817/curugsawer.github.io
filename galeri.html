@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri</title>
+
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ICON & FONT -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+  <div id="navbar"></div>
+
+
+  <section class="lirali">
+    <div class="lirali-head">
+      <div class="title">
+        <h2>GALERI CURUG SAWER</h2>
+      </div>
+
+      <p class="desc">
+        Curug Sawer menghadirkan pesona alam yang memikat dengan aliran air yang
+        jatuh lembut di antara rimbunnya pepohonan. Setiap sudutnya menawarkan
+        suasana sejuk, tenang, dan sangat cocok untuk eksplorasi maupun fotografi.
+      </p>
+    </div>
+
+    <!-- MENU -->
+    <div class="lirali-menu">
+      <button class="menu active" data-tab="alam">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 20h18L12 4z" />
+        </svg>
+        Alam
+      </button>
+      <button class="menu" data-tab="curug">
+        <svg class="logo-curug" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ffffff"
+          stroke-width="4" stroke-linejoin="round" aria-label="Logo Curug Sawer" role="img">
+          <path d="M20 100 L80 30 L120 70 L150 40 L180 100" />
+        </svg>
+        Curug
+      </button>
+      <button class="menu" data-tab="bangunan">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 21h18V7L12 3 3 7z" />
+        </svg>
+        Bangunan
+      </button>
+      <button class="menu" data-tab="foto">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 7h4l2-2h4l2 2h4v12H4z" />
+        </svg>
+        Ide Foto
+      </button>
+    </div>
+
+    <!-- GALERI -->
+    <div class="galeri active" id="alam">
+      <img src="assets/galery/alam5.jpg">
+      <img src="assets/galery/alam2.jpg">
+      <img src="assets/galery/alam3.jpg">
+      <img src="assets/galery/alam1.jpg">
+    </div>
+
+    <div class="galeri" id="curug">
+      <img src="assets/galery/curug2.jpg">
+      <img src="assets/galery/curug4.png">
+      <img src="assets/galery/curug3.jpg">
+      <img src="assets/galery/curug5.jpg">
+    </div>
+
+    <div class="galeri" id="bangunan">
+      <img src="assets/galery/bangunan.jpg">
+      <img src="assets/galery/bangunan1 (1).jpg">
+      <img src="assets/galery/bangunan1 (2).jpg">
+      <img src="assets/galery/bangunan1 (4).jpg">
+    </div>
+
+    <div class="galeri" id="foto">
+      <img src="assets/galery/foto4.jpg">
+      <img src="assets/galery/foto3.jpg">
+      <img src="assets/galery/foto2.jpg">
+      <img src="assets/galery/foto5.jpg">
+
+    </div>
+  </section>
+
+  <section class="dua-kolom">
+    <div class="kiri">
+      <img src="assets/galery/FOTOKIRIBOSS.png" alt="Labuan Bajo">
+    </div>
+
+    <div class="kanan">
+      <span class="sub">View of the port of Curug Sawer</span>
+
+      <h2>
+        CURUG SAWER<br>
+        Ciapus Nambo.
+      </h2>
+
+      <p>
+        Curug Sawer terekam sebagai destinasi alam yang tenang dengan aliran
+        air jernih yang jatuh di antara bebatuan dan rimbunnya pepohonan.
+        Setiap sudut dokumentasi menampilkan detail alami, cahaya lembut,
+        serta suasana hutan yang masih terjaga keasriannya.
+
+      </p>
+
+      <blockquote>
+        HI ADVENTURE!!<br>
+        ABADIKAN MOMENT MU, Ada Keindahan Alam yang harus dieksplor, Dan ada dokumentasi yang harus di pamerkan
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="galeri-vid">
+
+    <!-- THUMBNAIL -->
+    <div class="video-thumb" id="thumb" style="background-image:url('assets/TENTANG/THUMB.png')">
+
+      <button class="play-btn1" id="playBtn">▶</button>
+
+      <h3>Hadapi tantangannya, temukan keindahannya.</h3>
+      <p>Di Kehidupan yang luas ini, Jangan ampe belum pernah kesini ya!!</p>
+    </div>
+
+    <!-- YOUTUBE (HIDDEN) -->
+    <iframe id="ytVideo" src="https://www.youtube.com/embed/4X9N7LCcolE?autoplay=1&controls=1&rel=0" frameborder="0"
+      allow="autoplay; encrypted-media" allowfullscreen>
+    </iframe>
+
+  </section>
+  <script>
+/* ============================= */
+/* VIDEO ELEMENT */
+/* ============================= */
+
+const playBtn = document.getElementById("playBtn");
+const thumb = document.getElementById("thumb");
+const yt = document.getElementById("ytVideo");
+
+/* ============================= */
+/* PLAY VIDEO */
+/* ============================= */
+
+if (playBtn && thumb && yt) {
+  playBtn.addEventListener("click", () => {
+    thumb.style.display = "none";
+    yt.style.display = "block";
+
+    const galeriVid = document.querySelector(".galeri-vid");
+    if (galeriVid) galeriVid.classList.add("playing");
+  });
+}
+
+/* ============================= */
+/* LIRALI SCROLL OBSERVER */
+/* ============================= */
+
+const liraliSection = document.querySelector(".lirali");
+
+if (liraliSection) {
+  const liraliObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        liraliObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  liraliObserver.observe(liraliSection);
+}
+
+/* ============================= */
+/* TAB GALERI SWITCH */
+/* ============================= */
+
+const menus = document.querySelectorAll(".lirali-menu .menu");
+const galeris = document.querySelectorAll(".galeri");
+
+menus.forEach(menu => {
+  menu.addEventListener("click", () => {
+    menus.forEach(m => m.classList.remove("active"));
+    galeris.forEach(g => g.classList.remove("active"));
+
+    menu.classList.add("active");
+    const target = document.getElementById(menu.dataset.tab);
+    if (target) target.classList.add("active");
+  });
+});
+
+/* ============================= */
+/* DUA KOLOM CINEMATIC */
+/* ============================= */
+
+const duaKolom = document.querySelector(".dua-kolom");
+
+if (duaKolom) {
+  const duaKolomObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        duaKolomObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+
+  duaKolomObserver.observe(duaKolom);
+}
+
+/* ============================= */
+/* GALERI VIDEO SCROLL */
+/* ============================= */
+
+const galeriVid = document.querySelector(".galeri-vid");
+
+if (galeriVid) {
+  const galeriObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        galeriObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  galeriObserver.observe(galeriVid);
+}
+</script>
+
+
+
+
+  <div id="footer"></div>
+
+  <script src="js/layout.js"></script>
+
+</body>
+
+</html>

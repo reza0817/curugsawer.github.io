@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang</title>
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ICON & FONT -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+
+
+
+
+  <section class="about-hero">
+    <div class="about-hero__content">
+      <span class="about-label">TENTANG</span>
+
+      <h1 class="about-title">
+        Menyatu dengan Alam<br>
+        Menjaga Kehidupan
+      </h1>
+
+      <p class="about-desc">
+        Ekowisata adalah perjalanan yang mengajak kita untuk menikmati keindahan
+        alam sekaligus menjaga keseimbangan lingkungan dan kehidupan di sekitarnya.
+      </p>
+    </div>
+  </section>
+
+  <section class="nilai-section">
+    <div class="nilai-container">
+
+      <div class="nilai-header">
+        <span class="nilai-subtitle">CURUG SAWER</span>
+        <h2 class="nilai-title">Menjaga Alam, Menyegarkan Jiwa</h2>
+      </div>
+
+    </div>
+    </div>
+  </section>
+
+  <section class="prinsip-section">
+    <div class="overlay"></div>
+
+    <div class="prinsip-container">
+      <!-- Deskripsi Utama -->
+      <p class="prinsip-desc">
+        Curug Sawer merupakan destinasi ekowisata yang berada di kawasan alam yang masih terjaga keasriannya.
+        Dikelilingi pepohonan hijau, aliran sungai alami, serta udara yang sejuk, Curug Sawer menawarkan pengalaman
+        wisata
+        yang menenangkan sekaligus menyegarkan.
+      </p>
+
+      <!-- Item Prinsip -->
+      <div class="prinsip-items">
+
+        <!-- Kiri -->
+        <div class="prinsip-item left">
+          <div class="diamond">
+            <img src="assets/IMG6.webp" alt="Ramah Lingkungan">
+          </div>
+          <h3>Ramah Lingkungan</h3>
+        </div>
+
+        <!-- Tengah -->
+        <div class="prinsip-item center">
+          <div class="diamond">
+            <img src="assets/IMG2.webp" alt="Berbasis Masyarakat">
+          </div>
+          <h3>Berbasis Masyarakat</h3>
+        </div>
+
+        <!-- Kanan -->
+        <div class="prinsip-item right">
+          <div class="diamond">
+            <img src="assets/IMG4.webp" alt="Berkelanjutan">
+          </div>
+          <h3>Berkelanjutan</h3>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cerita-section">
+    <div class="cerita-container">
+
+      <!-- KIRI : TEKS -->
+      <div class="cerita-text">
+        <span class="cerita-subtitle">CERITA & BUDAYA LOKAL</span>
+        <h2 class="cerita-title">Kisah yang Hidup Bersama Alam</h2>
+
+        <p>
+          Curug Sawer bukan sekadar destinasi wisata, tetapi bagian dari kehidupan
+          masyarakat sekitar sejak lama. Alam di kawasan ini dijaga bersama
+          sebagai sumber kehidupan, ketenangan, dan kebersamaan.
+        </p>
+
+        <p>
+          Nilai gotong royong dan kepedulian terhadap lingkungan menjadi budaya yang
+          terus diwariskan. Setiap langkah di kawasan Curug Sawer menyimpan cerita
+          tentang hubungan manusia dan alam yang harmonis.
+        </p>
+      </div>
+
+      <!-- KANAN : GAMBAR -->
+      <div class="cerita-image">
+        <img src="assets/TENTANG/1.png" alt="Cerita dan Budaya Lokal">
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    /* ============================= */
+    /* GLOBAL CINEMATIC SCROLL */
+    /* ============================= */
+
+    const cinematicTargets = document.querySelectorAll(
+      ".about-hero, .about-label, .about-title, .about-desc, " +
+      ".nilai-section, .nilai-subtitle, .nilai-title, " +
+      ".prinsip-section, .prinsip-desc, .prinsip-item"
+    );
+
+    const cinematicObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            cinematicObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    cinematicTargets.forEach(el => cinematicObserver.observe(el));
+
+    /* ============================= */
+    /* CERITA CINEMATIC OBSERVER */
+    /* ============================= */
+
+    const ceritaSection = document.querySelector(".cerita-section");
+
+    if (ceritaSection) {
+      const ceritaObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("show");
+              ceritaObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      ceritaObserver.observe(ceritaSection);
+    }
+  </script>
+
+
+
+
+  <div id="footer"></div>
+
+  <script src="js/layout.js"></script>
+
+</body>
+
+</html>
